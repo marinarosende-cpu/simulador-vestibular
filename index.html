@@ -100,7 +100,7 @@ details p,details li{font-size:14px}details ul{padding-left:18px;margin:8px 0 0}
    </div>
    <div class="ov bl" id="legend"><span><span class="dot" style="background:var(--ex)"></span>Excitación</span><span><span class="dot" style="background:var(--in)"></span>Inhibición</span><span><span class="dot" style="background:#9ff3ff"></span>Endolinfa</span><span id="legOto" hidden><span class="dot" style="background:var(--oto)"></span>Junto a la cresta</span><span id="legOto2" hidden><span class="dot" style="background:#ff1fd2"></span>Brazo posterior</span></div>
    <div class="status" id="status"></div>
-   <div class="inset" id="inset" hidden><span>Camilla<i id="affEar" style="color:#ff8a70;font-style:normal"> · oído afectado</i></span></div>
+   <div class="inset" id="inset" hidden><span>Camilla y médica<i id="affEar" style="color:#ff8a70;font-style:normal"> · oído afectado</i></span></div>
   </div>
   <div class="trace"><canvas id="tr" aria-label="Registro de velocidad cefálica y ocular, y descarga de los aferentes"></canvas></div>
  </div>
@@ -130,7 +130,8 @@ details p,details li{font-size:14px}details ul{padding-left:18px;margin:8px 0 0}
     <div class="full">Posición paso a paso
      <div class="moves">
       <button class="btn" data-p="sit" aria-pressed="true">Sentado</button>
-      <button class="btn" data-p="sup0" aria-pressed="false">Decúbito 0°</button>
+      <button class="btn" data-p="sit30" aria-pressed="false">Mentón abajo 30° (punto nulo)</button>
+      <button class="btn" data-p="sup0" aria-pressed="false" style="grid-column:1/-1">Decúbito 0°</button>
       <button class="btn" data-p="supR" aria-pressed="false">Cabeza 90° derecha</button>
       <button class="btn" data-p="supL" aria-pressed="false">Cabeza 90° izquierda</button>
      </div>
@@ -1250,7 +1251,7 @@ details p,details li{font-size:14px}details ul{padding-left:18px;margin:8px 0 0}
 <script>
 {
 const D=Math.PI/180,S=Math.SQRT1_2,BASE=90,G=0.9,MAXR=400,TAU=6;
-const KI=2,KF=36,CS=19,VMAX=1.3,NDEB=10,MU=0.35,LO=18*Math.PI/180; // tope: la cúpula, del lado del canal
+const KI=2,KF=36,CS=19,VMAX=1.3,NDEB=10,MU=0.35,LO=24*Math.PI/180; // tope: la cúpula, del lado del canal
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const $=id=>document.getElementById(id);
 const qAx=(x,y,z,deg)=>new THREE.Quaternion().setFromAxisAngle(V(x,y,z).normalize(),deg*D);
@@ -1291,18 +1292,18 @@ const PROF={
 // ---------- VPPB: textos y secuencias ----------
 const VARX={
  both:'Dos grupos de otoconias a la vez. En <b>amarillo</b>, casi pegadas a la cresta ampular, del lado del canal: producen la forma <b>apogeotrópica</b>. En <b>violeta</b>, libres en la región posterior del canal: producen la forma <b>geotrópica</b> (canalolitiasis). La respuesta es la suma de ambos; compará con cada grupo por separado.',
- apo:'Otoconias <b>casi pegadas a la cresta ampular</b>, del lado del canal. Como la ampolla está más alta que el resto del canal (inclinación de 30°), se apoyan contra la cúpula. Al girar hacia el <b>lado sano</b> la empujan hacia el utrículo: flujo ampulípeto, excitatorio y sostenido, y nistagmo <b>apogeotrópico intenso</b>. Al girar hacia el lado afectado se despegan y se alejan: nistagmo apogeotrópico más débil, y pueden pasar al brazo posterior (conversión a geotrópica).',
+ apo:'Otoconias <b>casi pegadas a la cresta ampular</b>, del lado del canal. Como la ampolla está más alta que el resto del canal (inclinación de 30°), se apoyan contra la cúpula. Al girar hacia el <b>lado sano</b> la empujan hacia el utrículo: flujo ampulípeto, excitatorio y sostenido, y nistagmo <b>apogeotrópico intenso</b>. Al girar hacia el lado afectado se alejan apenas de la cresta, sin salir del brazo anterior: nistagmo apogeotrópico más débil. Al volver a 0° regresan hacia la cúpula. Solo la desaceleración brusca de una maniobra (Gufoni modificada o Vannucchi-Asprella) las despega y las lleva al brazo posterior, convirtiendo la forma en geotrópica. Sentado puede verse un <b>pseudonistagmo espontáneo breve</b> hacia el lado afectado, que se agota cuando el rozamiento frena las otoconias.',
  geo:'Otoconias libres en la <b>región posterior</b> del canal (brazo no ampular), la parte más declive estando sentado. En el rolido el nistagmo es <b>geotrópico</b> hacia ambos lados. Al girar hacia el <b>oído afectado</b> las partículas se acercan a la ampolla: flujo ampulípeto y excitatorio (2.ª ley de Ewald), con nistagmo de <b>mayor intensidad, amplitud y frecuencia</b>. Hacia el lado sano el flujo es ampulífugo e inhibitorio y el nistagmo, también geotrópico, es de menor amplitud y frecuencia.',
- cupK:'Otoconias <b>adheridas a la cúpula</b> (cupulolitiasis): la cúpula se vuelve sensible a la gravedad. Nistagmo <b>apogeotrópico persistente</b> mientras se mantiene la posición, más intenso hacia el <b>lado sano</b>. En decúbito existe un <b>punto nulo</b> girando la cabeza hacia el lado afectado: probalo con el control de giro.'};
+ cupK:'Otoconias <b>adheridas a la cúpula</b> (cupulolitiasis): la cúpula se vuelve sensible a la gravedad. Nistagmo <b>apogeotrópico persistente</b> mientras se mantiene la posición, más intenso hacia el <b>lado sano</b>. Sentado hay un <b>pseudonistagmo espontáneo persistente</b> hacia el lado afectado, porque la gravedad tira de la cúpula todo el tiempo: desaparece solo con el mentón abajo 30°, cuando el canal lateral queda horizontal (punto nulo). En decúbito también hay un punto nulo girando la cabeza hacia el lado afectado: probalo con el control de giro.'};
 const LATX='<b>Para lateralizar:</b> en la geotrópica, el lado afectado es el del nistagmo más intenso; en la apogeotrópica, el del más débil. Lo complementan el nistagmo al acostarse y el bow and lean.';
-const P=(post,yaw=0,axial=0)=>({post,yaw,axial});
+const P=(post,yaw=0,axial=0,pitch)=>({post,yaw,axial,pitch});
 const rollS=f=>{const L=x=>x>0?'derecha':'izquierda';return[{p:P('sup'),d:1.5,h:10,t:'Decúbito 0°: supino con almohada, cabeza flexionada 30° (canal lateral vertical)'},{p:P('sup',90*f),d:1,h:25,t:'Cabeza girada 90° a la '+L(f)},{p:P('sup'),d:1,h:12,t:'Vuelta a decúbito 0°'},{p:P('sup',-90*f),d:1,h:25,t:'Cabeza girada 90° a la '+L(-f)},{p:P('sup'),d:1,h:8,t:'Vuelta a decúbito 0°'},{p:P('sit'),d:1.5,h:3,t:'Sentado'}]};
 function seqs(side){
  const a=side==='R'?1:-1,hl=a>0?'latL':'latR',al=a>0?'latR':'latL',ld=a>0?'derecho':'izquierdo',hd=a>0?'izquierdo':'derecho';
  return {
   ld:{t:'Prueba de decúbito',g:'Pruebas diagnósticas',x:'De sentado a supino. Ayuda a lateralizar: en la apogeotrópica el nistagmo tiende a batir hacia el lado afectado y en la geotrópica, hacia el sano.',
    s:[{p:P('sit'),d:0.01,h:2,t:'Sentado, mirada al frente'},{p:P('sup'),d:1.5,h:20,t:'Decúbito supino con almohada (30° de flexión cefálica)'},{p:P('sit'),d:1.5,h:4,t:'Sentado'}]},
-  roll:{t:'Rolido supino: derecha primero',x:'McClure-Pagnini: giro de 90° de la cabeza hacia cada lado en decúbito. Se compara la dirección (geotrópico o apogeotrópico) y la intensidad de ambos lados. El orden importa: las partículas quedan donde las dejó el giro anterior, y cuando hay otoconias junto a la cresta, el primer giro hacia el lado afectado puede despegarlas y convertir la forma en geotrópica.',
+  roll:{t:'Rolido supino: derecha primero',x:'McClure-Pagnini: giro de 90° de la cabeza hacia cada lado en decúbito, pasando siempre por decúbito 0°. Se compara la dirección (geotrópico o apogeotrópico) y la intensidad de ambos lados. El orden importa: las partículas quedan donde las dejó el giro anterior.',
    s:rollS(1)},
   rollL:{t:'Rolido supino: izquierda primero',x:'El mismo rolido, empezando por la izquierda. Comparalo con el anterior para ver cómo el orden de los giros cambia la respuesta.',
    s:rollS(-1)},
@@ -1314,13 +1315,13 @@ function seqs(side){
    s:[{p:P('sit'),d:0.01,h:2,t:'Sentado'},{p:P(hl),d:0.7,h:20,b:1,t:'Decúbito lateral rápido sobre el lado sano'},{p:P(hl,-45*a),d:1,h:20,t:'Cabeza 45° hacia abajo (nariz al piso)'},{p:P('sit'),d:1.5,h:4,t:'Sentado'}]},
   fpp:{t:'Posición prolongada forzada',x:'Vannucchi: permanecer acostado sobre el lado sano ('+hd+'). En la práctica es toda la noche; acá el tiempo está comprimido (×40).',
    s:[{p:P('sit'),d:0.01,h:2,t:'Sentado'},{p:P(hl),d:1.5,h:40,f:1,t:'Decúbito lateral sobre el lado sano (tiempo comprimido)'},{p:P('sit'),d:1.5,h:4,t:'Sentado'}]},
-  gufA:{t:'Gufoni (apogeotrópica)',g:'Maniobras para la apogeotrópica',x:'Decúbito lateral rápido sobre el lado afectado ('+ld+') y luego cabeza 45° hacia abajo. La desaceleración brusca puede desprender las otoconias de la cúpula y la gravedad lleva las del brazo anterior hacia el posterior. El objetivo es convertirla en geotrópica para después tratarla como tal.',
-   s:[{p:P('sit'),d:0.01,h:2,t:'Sentado'},{p:P(al),d:0.7,h:20,b:1,t:'Decúbito lateral rápido sobre el lado afectado'},{p:P(al,45*a),d:1,h:20,t:'Cabeza 45° hacia abajo (nariz al piso)'},{p:P('sit'),d:1.5,h:4,t:'Sentado'}]},
-  app:{t:'Variante de Appiani',x:'Como el Gufoni para la apogeotrópica, pero con la cabeza 45° hacia arriba: deja el brazo anterior por encima y favorece que las partículas pasen al brazo posterior.',
-   s:[{p:P('sit'),d:0.01,h:2,t:'Sentado'},{p:P(al),d:0.7,h:20,b:1,t:'Decúbito lateral rápido sobre el lado afectado'},{p:P(al,-45*a),d:1,h:20,t:'Cabeza 45° hacia arriba (nariz al techo)'},{p:P('sit'),d:1.5,h:4,t:'Sentado'}]}};
+  gufA:{t:'Gufoni modificada (apogeotrópica)',g:'Maniobras para la apogeotrópica',x:'Gufoni modificada o Gufoni-Appiani: decúbito lateral rápido sobre el lado afectado ('+ld+'), giro rápido de la cabeza 45° hacia arriba (nariz al techo) y, tras unos 2 minutos, vuelta a sentado. La desaceleración brusca despega las otoconias de la cúpula, y con la cabeza hacia arriba el brazo anterior queda por encima, así que pasan al brazo posterior: la forma se convierte en geotrópica, que después se trata como tal. La descripción original de Gufoni giraba la cabeza hacia abajo; la versión con la cabeza hacia arriba es la de Appiani (2005).',
+   s:[{p:P('sit'),d:0.01,h:2,t:'Sentado'},{p:P(al),d:0.7,h:20,b:1,t:'Decúbito lateral rápido sobre el lado afectado'},{p:P(al,-45*a),d:0.45,h:20,b:1,t:'Giro rápido de la cabeza 45° hacia arriba (nariz al techo)'},{p:P('sit'),d:1.5,h:4,t:'Sentado'}]},
+  zuma:{t:'Zuma e Maia (apogeotrópica)',x:'Maniobra de Zuma e Maia: desde sentado, decúbito lateral rápido sobre el lado afectado ('+ld+'); luego la cabeza gira 90° hacia el techo; después el paciente pasa a decúbito supino con la cabeza girada 90° hacia el lado sano ('+hd+'), cada paso unos 3 minutos (acá comprimidos). Por último inclina la cabeza levemente hacia adelante y vuelve despacio a sentarse, para que las otoconias no regresen al brazo posterior. Combina la inercia de la caída y la gravedad para despegar las otoconias del brazo anterior y de la cúpula y llevarlas al utrículo.',
+   s:[{p:P('sit'),d:0.01,h:2,t:'Sentado'},{p:P('sup',0,90*a),d:0.8,h:20,b:1,f:9,t:'Decúbito lateral rápido sobre el lado afectado (3 min)'},{p:P('sup',-90*a,90*a),d:1,h:20,f:9,t:'Cabeza 90° hacia el techo (3 min)'},{p:P('sup',-90*a,0),d:1.2,h:20,f:9,t:'Decúbito supino, cabeza 90° hacia el lado sano (3 min)'},{p:P('sup',-90*a,0,60),d:1.5,h:6,t:'Cabeza levemente inclinada hacia adelante'},{p:P('sit'),d:3,h:4,t:'Vuelta lenta a sentado'}]}};
 }
 const POST={sit:new THREE.Quaternion(),sup:qAx(1,0,0,-90),latR:qAx(0,0,1,90),latL:qAx(0,0,1,-90),bow:qAx(1,0,0,90),lean:qAx(1,0,0,-45)};
-function poseQ(p){const rig=POST[p.post].clone();if(p.axial)rig.multiply(qAx(0,-1,0,p.axial));return{rig,hd:qAx(0,-1,0,p.yaw||0).multiply(qAx(1,0,0,p.post==='sup'?30:0))}}
+function poseQ(p){const rig=POST[p.post].clone();if(p.axial)rig.multiply(qAx(0,-1,0,p.axial));return{rig,hd:qAx(0,-1,0,p.yaw||0).multiply(qAx(1,0,0,p.post==='sup'?(p.pitch??30):(p.pitch||0)))}}
 
 // ---------- escena ----------
 const cv=$('gl'),stage=$('stage');
@@ -1378,7 +1379,7 @@ function buildLab(side){
   const mat=new THREE.MeshStandardMaterial({color:BONE.clone(),roughness:0.4,emissive:0x000000});
   const tmat=new THREE.MeshStandardMaterial({color:BONE.clone(),roughness:0.35,emissive:0x000000,transparent:true,opacity:0.5,depthWrite:false});
   const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a0,...pts,a1]),120,0.022,12,false),tmat);tube.renderOrder=2;g.add(tube);
-  const pa=hor?p0+14*D:p1-14*D,ta=T(pa);
+  const pa=hor?p0+8*D:p1-14*D,ta=T(pa);
   if(hor){mat.transparent=true;mat.opacity=0.55;mat.depthWrite=false}
   const amp=new THREE.Mesh(new THREE.SphereGeometry(0.045,20,14),mat);amp.renderOrder=2;amp.scale.set(1,1,1.5);amp.position.copy(Pf(pa));amp.quaternion.setFromUnitVectors(V(0,0,1),ta);g.add(amp);
   const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.043,0.043,0.008,20),cupMat);g.add(cup);
@@ -1428,15 +1429,46 @@ const iLegsLong=new THREE.Group(),iLegsEdge=new THREE.Group();
 ipat.add(iLegsLong);ipat.add(iLegsEdge);
 let iMode='long';
 function setInsetMode(m){iMode=m;const L=m==='long';bedLong.visible=iLegsLong.visible=L;bedEdge.visible=iLegsEdge.visible=!L;
- ipat.position.set(0,0,L?-0.1:0);if(L){icam.position.set(2.6,1.45,1.3);icam.lookAt(0,0.2,-0.3)}else{icam.position.set(0.9,1.5,3.3);icam.lookAt(0,0.1,0)}}
+ ipat.position.set(0,0,L?-0.1:0);if(L){icam.position.set(3.2,1.8,0.15);icam.lookAt(-0.25,0.25,-1.1)}else{icam.position.set(0.9,1.6,3.5);icam.lookAt(0,0.15,-0.2)}}
 setInsetMode('long');
 const tw=new THREE.Quaternion();
+// ---------- médica en la cabecera ----------
+const mCoat=mS(0xf4f6f8),mDocPants=mS(0x2b3a55),mDocSkin=mS(0xd9b394),mHair=mS(0x4a2f1f);
+const doc=new THREE.Group();iscene.add(doc);
+[-1,1].forEach(s=>{const l=cyl(0.06,0.92,mDocPants);l.position.set(0.08*s,-0.43,0);doc.add(l)});
+{const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.25,0.34,18),mCoat);sk.position.y=0.0;doc.add(sk);
+ const to=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,0.5,18),mCoat);to.scale.z=0.7;to.position.y=0.4;doc.add(to);
+ const sh=box(0.42,0.1,0.2,mCoat);sh.position.y=0.64;doc.add(sh);
+ const nk=cyl(0.045,0.1,mDocSkin);nk.position.y=0.72;doc.add(nk)}
+const docHead=new THREE.Group();docHead.position.y=0.86;doc.add(docHead);
+{const sk=new THREE.Mesh(new THREE.SphereGeometry(0.115,20,14),mDocSkin);sk.scale.set(0.92,1.08,1);docHead.add(sk);
+ const hr=new THREE.Mesh(new THREE.SphereGeometry(0.124,20,12,0,Math.PI*2,0,Math.PI/1.9),mHair);hr.scale.set(0.95,1.1,1.05);hr.position.set(0,0.01,-0.01);hr.rotation.x=-0.5;docHead.add(hr);
+ const pt=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),mHair);pt.scale.set(0.07,0.17,0.06);pt.position.set(0,-0.09,-0.11);docHead.add(pt);
+ [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.015,8,6),mS(0x20323b));e.position.set(0.04*s,0.015,0.105);docHead.add(e)})}
+const docArms=[0,1].map(()=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.045,1,10),mCoat),h=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),mDocSkin);iscene.add(a);iscene.add(h);return{a,h}});
+const _v1=V(0,0,0),_v2=V(0,0,0),_up=V(0,1,0),_q1=new THREE.Quaternion();
+function updateDoc(){
+ ipat.updateMatrixWorld(true);
+ const ph=iHead.localToWorld(V(0,0.12,0)),eyes=iHead.localToWorld(V(0,0.15,0.11));
+ const t=Math.max(0,Math.min(1,V(0,1,0).applyQuaternion(rig.quaternion).y));
+ if(iMode==='long')doc.position.set(-0.55*t,0,-1.72+t*0.87);else doc.position.set(ph.x*0.9,0,-0.78);
+ doc.position.y=0;doc.rotation.set(0,Math.atan2(ph.x-doc.position.x,ph.z-doc.position.z),0);
+ doc.updateMatrixWorld(true);docHead.lookAt(eyes);
+ const hx=V(1,0,0).applyQuaternion(iHead.getWorldQuaternion(new THREE.Quaternion()));
+ const tg=[ph.clone().addScaledVector(hx,0.13),ph.clone().addScaledVector(hx,-0.13)];
+ const sh=[doc.localToWorld(V(0.2,0.62,0.03)),doc.localToWorld(V(-0.2,0.62,0.03))];
+ if(sh[0].distanceTo(tg[0])+sh[1].distanceTo(tg[1])>sh[0].distanceTo(tg[1])+sh[1].distanceTo(tg[0]))tg.reverse();
+ docArms.forEach((m,i)=>{_v1.copy(tg[i]).sub(sh[i]);let L=_v1.length();if(L>0.85){_v1.setLength(0.85);L=0.85}
+  const hand=sh[i].clone().add(_v1);m.h.position.copy(hand);m.a.position.copy(sh[i]).addScaledVector(_v1,0.5);m.a.scale.set(1,L,1);m.a.quaternion.setFromUnitVectors(_up,_v1.clone().normalize())});
+}
+
 function renderInset(){
  const box=$('inset');if(!$('oPat').checked){box.hidden=true;return}box.hidden=false;
  const W=stage.clientWidth,H=stage.clientHeight,iw=Math.round(Math.min(210,W*0.28)),ih=Math.round(iw*0.78);
  box.style.width=iw+'px';box.style.height=ih+'px';
  iTrunk.quaternion.copy(rig.quaternion);iHead.quaternion.copy(head.quaternion);
  const q=rig.quaternion;tw.set(0,0,q.z,q.w);if(tw.lengthSq()<1e-6)tw.identity();else tw.normalize();iLegsLong.quaternion.copy(tw);iLegsEdge.quaternion.copy(tw);
+ updateDoc();
  ['R','L'].forEach(k=>iEars[k].material=BP.on&&k===BP.side?mAff:mSkin);$('affEar').hidden=!BP.on;
  const x=W-iw-10,y=10;R.setScissorTest(true);R.setScissor(x,y,iw,ih);R.setViewport(x,y,iw,ih);R.setClearColor(0x13242b,1);R.clear();
  icam.aspect=iw/ih;icam.updateProjectionMatrix();R.render(iscene,icam);
@@ -1476,7 +1508,7 @@ const ro=new ResizeObserver(resize);ro.observe(stage);
 let mode='imp',run=null,simT=0,speed=0.35,manual=false,plotAx=V(0,-1,0),gainS=null;
 const H=V(0,0,0),E=V(0,0,0),Ev=V(0,0,0),est=V(0,0,0),mW=V(0,0,0),pend=V(0,0,0),gH=V(0,-1,0);
 let sac=null,lat=0,pk=0;const hist=[];let hAcc=0;
-const BP={on:false,side:'R',variant:'both',seq:null,post:'sit',yaw:0,fpp:1,cur:null,q:[],qt:0,beats:[]};
+const BP={on:false,side:'R',variant:'both',seq:null,post:'sit',yaw:0,pitch:0,fpp:1,cur:null,q:[],qt:0,beats:[]};
 const NG=0.4; // ganancia del nistagmo posicional (VFL respecto de la señal central)
 
 function resetPose(){head.quaternion.identity();rig.quaternion.identity();H.set(0,0,0);E.set(0,0,0);sac=null;lat=0;CAN.forEach(c=>{c.d=0;c.wp=0;c.load=0})}
@@ -1493,7 +1525,7 @@ const bpCanal=()=>BY[BP.side==='R'?'HD':'HI'];
 function bpReset(){
  const c=bpCanal(),v=BP.variant,lo=c.p0+LO;CAN.forEach(k=>{k.d=0;k.load=0});E.set(0,0,0);sac=null;
  let nA=v==='both'?5:v==='apo'?8:0,nB=v==='both'?5:v==='geo'?8:0,nK=v==='cupK'?8:0;
- DEB.forEach((p,i)=>{p.out=false;p.stuck=false;c.grp.add(p.m);
+ DEB.forEach((p,i)=>{p.out=false;p.stuck=false;p.free=false;p.pl=0;p.pt=0;c.grp.add(p.m);
   if(nA>0){nA--;p.on=true;p.g='A';p.phi=lo+(nA*0.9)*D}
   else if(nB>0){nB--;p.on=true;p.g='B';p.phi=(172+nB*3)*D}
   else if(nK>0){nK--;p.on=true;p.g='A';p.stuck=true;p.phi=c.p0}
@@ -1514,22 +1546,22 @@ function startSeq(id){
  document.querySelectorAll('#bpMoves .mv').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
  bpExplain();
 }
-function detach(){const c=bpCanal(),gt=gH.dot(c.T(c.p0));DEB.forEach(p=>{if(p.on&&p.stuck&&gt>0.2&&Math.random()<0.7){p.stuck=false;p.phi=c.p0+LO+8*D}})}
+function detach(){const c=bpCanal(),gt=gH.dot(c.T(c.p0));DEB.forEach(p=>{if(!p.on||p.out||gt<=0.2)return;if(p.stuck&&Math.random()<0.7){p.stuck=false;p.free=true;p.phi=c.p0+LO+8*D}else if(!p.stuck&&p.g==='A'&&!p.free)p.free=true})}
 function seqStep(dt){
  const s=BP.seq,st=s.def.s[s.i];s.t+=dt;BP.fpp=1;
  if(s.ph==='move'){const k=Math.min(1,s.t/st.d),e=st.b?k:k*k*(3-2*k);
   rig.quaternion.copy(s.from.rig).slerp(s.to.rig,e);head.quaternion.copy(s.from.hd).slerp(s.to.hd,e);
   if(k>=1){s.ph='hold';s.t=0;if(st.b)detach()}}
- else{BP.fpp=st.f?40:1;
+ else{BP.fpp=st.f===1?40:(st.f||1);
   if(s.t>=st.h){s.i++;
-   if(s.i>=s.def.s.length){BP.q=[];const last=st.p;BP.post=last.post==='sup'&&!last.axial?'sup':'sit';BP.yaw=last.post==='sup'&&!last.axial?last.yaw:0;syncPostBtns();BP.seq=null;clearOn();return}
+   if(s.i>=s.def.s.length){BP.q=[];const last=st.p;BP.post=last.post==='sup'&&!last.axial?'sup':'sit';BP.yaw=last.post==='sup'&&!last.axial?last.yaw:0;BP.pitch=0;syncPostBtns();BP.seq=null;clearOn();return}
    s.ph='move';s.t=0;s.from={rig:rig.quaternion.clone(),hd:head.quaternion.clone()};s.to=poseQ(s.def.s[s.i].p)}}
 }
 const pq=new THREE.Quaternion(),nq=new THREE.Quaternion(),dq=new THREE.Quaternion();
 function approach(q,t,dt){const a=q.angleTo(t);if(a<1e-6)return;q.slerp(t,Math.min(1,100*D*dt/a))}
 function bpPose(dt,w){
  pq.copy(rig.quaternion).multiply(head.quaternion);
- if(BP.seq)seqStep(dt);else{BP.fpp=1;const cur=BP.q.length?BP.q[0]:{post:BP.post,yaw:BP.yaw},tg=poseQ(P(cur.post,cur.post==='sup'?cur.yaw:0));approach(rig.quaternion,tg.rig,dt);approach(head.quaternion,tg.hd,dt);
+ if(BP.seq)seqStep(dt);else{BP.fpp=1;const cur=BP.q.length?BP.q[0]:{post:BP.post,yaw:BP.yaw,pitch:BP.pitch},tg=poseQ({post:cur.post,yaw:cur.post==='sup'?cur.yaw:0,pitch:cur.post==='sit'?(cur.pitch||0):0});approach(rig.quaternion,tg.rig,dt);approach(head.quaternion,tg.hd,dt);
   if(BP.q.length&&rig.quaternion.angleTo(tg.rig)<0.01&&head.quaternion.angleTo(tg.hd)<0.01){BP.qt+=dt;if(BP.qt>=2){BP.q.shift();BP.qt=0}}}
  nq.copy(rig.quaternion).multiply(head.quaternion);
  dq.copy(pq).invert().multiply(nq);if(dq.w<0){dq.x=-dq.x;dq.y=-dq.y;dq.z=-dq.z;dq.w=-dq.w}
@@ -1542,15 +1574,22 @@ function debrisStep(dt,c,w){
   if(p.stuck){load+=-gH.dot(c.T(c.p0));return}
   const gt=gH.dot(c.T(p.phi)),near=p.phi<lo+8*D;
   // cerca de la cresta las otoconias están casi pegadas: solo se despegan si la gravedad supera el rozamiento
-  let v=near&&gt>0?p.s*VMAX*Math.max(0,gt-MU):p.s*VMAX*gt;
+  let v=(near||(p.g==='A'&&!p.free))&&gt>0?p.s*VMAX*Math.max(0,gt-MU):p.s*VMAX*gt;
   // equilibrio inestable (punto más alto del canal): el brazo lateral, más declive, decide hacia dónde caen
   const rh=c.u.clone().multiplyScalar(Math.cos(p.phi)).addScaledVector(c.v,Math.sin(p.phi));
-  if(!near&&gH.dot(rh)<-0.3&&Math.abs(gt)<0.12)v+=0.25*Math.sign(Math.PI/2-p.phi);
-  if(p.phi<lo+6*D&&gt<0)load+=-gt;
+  if(!near&&!(p.g==='A'&&!p.free)&&gH.dot(rh)<-0.3&&Math.abs(gt)<0.12)v+=0.25*Math.sign(Math.PI/2-p.phi);
+  /* apoyo sobre la cúpula: una fuerza fuerte se transmite en forma sostenida; una débil (p. ej. sentado) la absorbe el rozamiento en pocos segundos */
+  const tg2=(p.phi<lo+6*D&&gt<0)?-gt:0;
+  if(tg2<=0)p.pl=0;else{p.pl+=Math.max(0,tg2-p.pt);if(tg2>=0.4)p.pl=tg2;else p.pl-=p.pl*dt/8;p.pl=Math.min(p.pl,tg2)}
+  p.pt=tg2;load+=p.pl;
   const vt=v+(near&&vi<0?0:vi);
   if(p.phi<=lo&&vt<0){}
-  else if(p.phi>=hi&&vt>0){if(gt>0.3||vi>0.6||Math.random()<dt*0.006*BP.fpp){p.out=true;return}}
-  else{p.phi=Math.max(lo,Math.min(hi,p.phi+vt*dt));flow+=v}});
+  else if(p.phi>=hi&&vt>0){if(gt>0.3||vi>1.5||Math.random()<dt*0.006*BP.fpp){p.out=true;return}}
+  else{
+   /* las otoconias casi pegadas a la cresta no salen del brazo anterior: solo una desaceleración brusca (Gufoni, Appiani, Vannucchi-Asprella) las despega */
+   let lim=hi;if(p.g==='A'&&!p.free){if(vi>1.5)p.free=true;else lim=Math.min(hi,c.p0+50*D)}
+   const b0=p.phi;p.phi=Math.max(lo,Math.min(lim,p.phi+vt*dt));
+   const act=(p.phi-b0)/dt;flow+=Math.abs(vt)>1e-9?act*(v/vt):0}});
  return[flow,load];
 }
 // ---------- simulación ----------
@@ -1622,7 +1661,7 @@ function visuals(){
  const bc=bpCanal();
  DEB.forEach(p=>{const m=p.m;m.visible=BP.on&&p.on;if(!m.visible)return;
   if(p.out){m.position.set(p.j.x*4,0.02+p.j.y*4,p.j.z*6);m.material.opacity=0.35;m.children[0].visible=false}
-  else if(p.stuck){m.position.copy(bc.ap).addScaledVector(bc.ta,0.045).add(p.j);m.material.opacity=1;m.children[0].visible=true}
+  else if(p.stuck){m.position.copy(bc.ap).addScaledVector(bc.ta,0.014).add(V(p.j.x*0.5,p.j.y*1.6,p.j.z*1.6));m.material.opacity=1;m.children[0].visible=true}
   else{m.position.copy(bc.P(p.phi)).add(p.j);m.material.opacity=1;m.children[0].visible=true}});
  eyes.forEach((g,i)=>{const L=E.length();q1.setFromAxisAngle(L>1e-6?tv.copy(E).divideScalar(L):V(0,1,0),L*D);g.quaternion.copy(q1).multiply(eyeQ0[i])});
  const eyeOn=$('oEye').checked,dark=BP.on||(run&&run.mode==='rot');
@@ -1660,7 +1699,7 @@ function panel(){
   if(s){const st=s.def.s[s.i];cap=st.t;rem=s.ph==='hold'?Math.max(0,Math.ceil(st.h-s.t))+' s':'';
    s.def.s.forEach((x,i)=>{const li=$('st'+i);if(li)li.className=i===s.i?'now':''})}
   else if(BP.q.length)cap='Pasando por decúbito 0°';
-  else cap=BP.post==='sup'?(BP.yaw?'Decúbito, cabeza girada '+Math.abs(BP.yaw)+'° a la '+(BP.yaw>0?'derecha':'izquierda'):'Decúbito 0°'):'Sentado';
+  else cap=BP.post==='sup'?(BP.yaw?'Decúbito, cabeza girada '+Math.abs(BP.yaw)+'° a la '+(BP.yaw>0?'derecha':'izquierda'):'Decúbito 0°'):(BP.pitch?'Sentado, mentón abajo 30°: canal lateral horizontal (punto nulo)':'Sentado');
   const c=bpCanal(),lo=c.p0+LO,A=DEB.filter(p=>p.on&&!p.out&&!p.stuck),nC=A.filter(p=>p.phi<lo+20*D).length,nP=A.filter(p=>p.phi>120*D).length,nT=A.length-nC-nP,st=DEB.filter(p=>p.on&&p.stuck).length,out=DEB.filter(p=>p.on&&p.out).length;
   const parts=[];if(st)parts.push(st+' adheridas a la cúpula');if(nC)parts.push(nC+' junto a la cresta');if(nP)parts.push(nP+' en el brazo posterior');if(nT)parts.push(nT+' en tránsito');if(out)parts.push(out+' de vuelta en el utrículo');
   $('live').innerHTML='<b>'+cap+'.</b> '+nysText()+'<br>Otoconias: '+(parts.join(', ')||'ninguna')+'.';
@@ -1746,13 +1785,13 @@ $('les').onchange=e=>{CAN.forEach(c=>c.les=c.side===e.target.value);gainS=null;p
 $('bpSide').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BP.side=b.dataset.s;document.querySelectorAll('#bpSide button').forEach(x=>x.setAttribute('aria-pressed',x===b));BP.seq=null;clearOn();bpReset();bpExplain();if(follow)setView('lab')});
 $('bpVar').onchange=e=>{BP.variant=e.target.value;BP.seq=null;clearOn();bpReset();bpExplain()};
 $('bpReset').onclick=()=>{bpReset()};
-const PK={sit:['sit',0],sup0:['sup',0],supR:['sup',90],supL:['sup',-90]};
-function goTo(post,yaw){if(rig.quaternion.angleTo(POST.sit)<0.05)setInsetMode('long');BP.seq=null;clearOn();BP.q=[];BP.qt=0;const pp=BP.post,py=BP.yaw;
+const PK={sit:['sit',0,0],sit30:['sit',0,30],sup0:['sup',0,0],supR:['sup',90,0],supL:['sup',-90,0]};
+function goTo(post,yaw,pitch=0){if(rig.quaternion.angleTo(POST.sit)<0.05)setInsetMode('long');BP.seq=null;clearOn();BP.q=[];BP.qt=0;const pp=BP.post,py=BP.yaw;
  if(pp==='sit'&&post==='sup'&&yaw!==0)BP.q.push({post:'sup',yaw:0});
  if(pp==='sup'&&py!==0&&(post==='sit'||(yaw!==0&&Math.sign(yaw)!==Math.sign(py))))BP.q.push({post:'sup',yaw:0});
- BP.post=post;BP.yaw=yaw;$('bpYaw').value=yaw;syncPostBtns()}
-function syncPostBtns(){document.querySelectorAll('#bpCtl [data-p]').forEach(b=>{const k=PK[b.dataset.p];b.setAttribute('aria-pressed',k[0]===BP.post&&k[1]===BP.yaw)});$('bpYv').textContent=BP.yaw?Math.abs(BP.yaw)+'° '+(BP.yaw>0?'der.':'izq.'):'centro'}
-document.querySelectorAll('#bpCtl [data-p]').forEach(b=>b.onclick=()=>{const k=PK[b.dataset.p];goTo(k[0],k[1]);bpExplain()});
+ BP.post=post;BP.yaw=yaw;BP.pitch=post==='sit'?pitch:0;$('bpYaw').value=yaw;syncPostBtns()}
+function syncPostBtns(){document.querySelectorAll('#bpCtl [data-p]').forEach(b=>{const k=PK[b.dataset.p];b.setAttribute('aria-pressed',k[0]===BP.post&&k[1]===BP.yaw&&k[2]===(BP.pitch||0))});$('bpYv').textContent=BP.yaw?Math.abs(BP.yaw)+'° '+(BP.yaw>0?'der.':'izq.'):'centro'}
+document.querySelectorAll('#bpCtl [data-p]').forEach(b=>b.onclick=()=>{const k=PK[b.dataset.p];goTo(k[0],k[1],k[2]);bpExplain()});
 $('bpYaw').oninput=e=>{const v=+e.target.value;if(BP.post!=='sup'){goTo('sup',v);return}BP.seq=null;clearOn();BP.q=[];BP.yaw=v;syncPostBtns()};
 $('oHead').onchange=e=>{hm.forEach(m=>m.visible=e.target.checked);bodyM.forEach(m=>m.visible=e.target.checked)};
 $('oAff').onchange=e=>{$('affCard').hidden=!e.target.checked};
