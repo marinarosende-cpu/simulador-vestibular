@@ -1510,6 +1510,8 @@ const H=V(0,0,0),E=V(0,0,0),Ev=V(0,0,0),est=V(0,0,0),mW=V(0,0,0),pend=V(0,0,0),g
 let sac=null,lat=0,pk=0;const hist=[];let hAcc=0;
 const BP={on:false,side:'R',variant:'both',seq:null,post:'sit',yaw:0,pitch:0,fpp:1,cur:null,q:[],qt:0,beats:[]};
 const NG=0.4; // ganancia del nistagmo posicional (VFL respecto de la señal central)
+/* decisión docente: el nistagmo inhibitorio (canal afectado por debajo de su descarga tónica) se muestra algo más débil, para que la asimetría entre lados se vea a simple vista */
+const nyG=()=>{const c=BY[BP.side==='R'?'HD':'HI'];return NG*(BP.on&&c.rate<BASE?0.7:1)};
 
 function resetPose(){head.quaternion.identity();rig.quaternion.identity();H.set(0,0,0);E.set(0,0,0);sac=null;lat=0;CAN.forEach(c=>{c.d=0;c.wp=0;c.load=0})}
 function clearOn(){document.querySelectorAll('.mv').forEach(b=>b.classList.remove('on'))}
@@ -1624,8 +1626,8 @@ function step(dt){
   ev3.push(e)});
  est.set(ev3[0],ev3[1],ev3[2]).applyMatrix3(NI);
  // ojos
- Ev.copy(est).negate();if(BP.on)Ev.multiplyScalar(NG);
- const dark=BP.on||(run?run.mode==='rot':false),lim=BP.on?2.5+Math.abs(est.y)*NG*0.08:16;
+ Ev.copy(est).negate();if(BP.on)Ev.multiplyScalar(nyG());
+ const dark=BP.on||(run?run.mode==='rot':false),lim=BP.on?2.5+Math.abs(est.y)*nyG()*0.08:16;
  if(!dark){
   if(H.length()>45){H.copy(E).negate()}
   const err=tv.copy(H).add(E).length();
@@ -1682,7 +1684,7 @@ function visuals(){
 // ---------- panel ----------
 $('pairs').innerHTML=PAIRS.map((p,i)=>'<div class="pair" id="pr'+i+'"><div class="pn">'+p.name+'</div>'+[p.a,p.b].map(id=>'<div class="cn"><b>'+BY[id].name+'</b><div class="meter"><i class="mid"></i><i class="f" id="f'+id+'"></i></div><span class="r" id="r'+id+'"></span></div>').join('')+'</div>').join('');
 function nysText(){
- const y=est.y*NG;if(Math.abs(y)<1.5)return'Sin nistagmo.';
+ const y=est.y*nyG();if(Math.abs(y)<1.5)return'Sin nistagmo.';
  const bt=BP.beats.filter(b=>b.t>simT-2.5),fq=bt.length>=2?(bt.length/2.5).toFixed(1).replace('.',','):null,am=bt.length?Math.round(bt.reduce((s,b)=>s+b.a,0)/bt.length):null;
  const toL=y>0,dir=toL?'izquierda':'derecha';let k='';
  if(Math.abs(gH.x)>0.3)k=(Math.sign(y)===Math.sign(gH.x))?', geotrópico':', apogeotrópico';
