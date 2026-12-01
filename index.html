@@ -1586,7 +1586,7 @@ function debrisStep(dt,c,w){
   p.pt=tg2;load+=p.pl;
   const vt=v+(near&&vi<0?0:vi);
   if(p.phi<=lo&&vt<0){}
-  else if(p.phi>=hi&&vt>0){if(gt>0.3||vi>1.5||Math.random()<dt*0.006*BP.fpp){p.out=true;return}}
+  else if(p.phi>=hi&&vt>0){if(gt>0.3||vi>1.5||(BP.fpp>1&&Math.random()<dt*0.006*BP.fpp)){p.out=true;return}}
   else{
    /* las otoconias casi pegadas a la cresta no salen del brazo anterior: solo una desaceleración brusca (Gufoni, Appiani, Vannucchi-Asprella) las despega */
    let lim=hi;if(p.g==='A'&&!p.free){if(vi>1.5)p.free=true;else lim=Math.min(hi,c.p0+50*D)}
