@@ -1814,7 +1814,7 @@ function loop(now){
  const rdt=Math.min(0.05,(now-last)/1000);last=now;
  if(manual){const nw=pend.clone().divideScalar(Math.max(rdt,1e-3));pend.set(0,0,0);mW.lerp(nw,0.5);if(mW.length()>600)mW.setLength(600)}
  const adv=rdt*(manual?1:speed),n=Math.max(1,Math.ceil(adv/0.0025)),t0=simT;
- for(let i=0;i<n;i++)step(adv/n);
+ if(adv>0)for(let i=0;i<n;i++)step(adv/n);
  flushClicks(t0);
  if(follow)followCam();else ctl.update();visuals();R.render(scene,cam);renderInset();panel();trace();
  requestAnimationFrame(loop);
